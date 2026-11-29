@@ -18,6 +18,8 @@ import java.util.*;
  * 输入：board = [[1,1],[1,0]]
  * 输出：[[1,1],[1,1]]
  */
+// 评审建议：类名 Solution 与文件名 Solution19.java 不一致，后续可统一为 Solution19；
+// 当前保持包级私有类以兼容现有测试。
 class Solution {
     public void gameOfLife(int[][] board) {
         int[] neighbors = {0, 1, -1};

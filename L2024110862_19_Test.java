@@ -18,6 +18,15 @@ public class L2024110862_19_Test {
         }
     }
 
+    // 辅助方法：复制二维棋盘，避免 gameOfLife 原地修改影响预期结果
+    private int[][] copyBoard(int[][] board) {
+        int[][] copy = new int[board.length][];
+        for (int i = 0; i < board.length; i++) {
+            copy[i] = board[i].clone();
+        }
+        return copy;
+    }
+
     /*
      * 测试目的：验证规则1，活细胞周围活细胞少于2个时死亡
      * 测试用例：3x3棋盘，仅中心细胞为活，活邻居数=0，预期中心变为死且无细胞复活
@@ -150,5 +159,35 @@ public class L2024110862_19_Test {
         int[][] expected = {{1,1},{1,1}};
         new Solution().gameOfLife(board);
         assertBoardEquals(expected, board);
+    }
+
+    /*
+     * 测试目的：验证周期为 2 的振荡器，确认多轮演化都基于上一轮状态同步计算
+     * 测试用例：5x5 棋盘中央三个竖排活细胞（blinker），第一轮应变为横排，
+     *           第二轮应恢复为原来的竖排
+     */
+    @Test
+    public void testBlinkerOscillator() {
+        int[][] vertical = {
+                {0,0,0,0,0},
+                {0,0,1,0,0},
+                {0,0,1,0,0},
+                {0,0,1,0,0},
+                {0,0,0,0,0}
+        };
+        int[][] horizontal = {
+                {0,0,0,0,0},
+                {0,0,0,0,0},
+                {0,1,1,1,0},
+                {0,0,0,0,0},
+                {0,0,0,0,0}
+        };
+
+        int[][] board = copyBoard(vertical);
+        new Solution().gameOfLife(board);
+        assertBoardEquals(horizontal, board);
+
+        new Solution().gameOfLife(board);
+        assertBoardEquals(vertical, board);
     }
 }
